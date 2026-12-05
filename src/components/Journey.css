@@ -1,0 +1,34 @@
+.jr-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 32px; align-items: end; }
+.jr-head .head { grid-column: 1 / span 8; }
+.jr-head .lead { grid-column: 9 / span 4; }
+
+.jr-body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); margin-top: clamp(64px, 8vw, 128px); align-items: start; }
+.jr-list { grid-column: 1 / span 7; }
+.jr-list li { position: relative; }
+.jr-list button {
+  width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
+  padding: 14px 0; text-align: left; opacity: .42; transition: opacity .24s, transform .4s var(--ease);
+}
+.jr-list li.is-on button, .jr-list button:hover, .jr-list button:focus-visible { opacity: 1; }
+.jr-list li.is-on button { transform: translateX(14px); }
+.jr-city { font-family: var(--f-display); font-size: clamp(2rem, 1rem + 2.8vw, 3.75rem); line-height: 1; letter-spacing: -0.035em; }
+.jr-where { text-align: right; max-width: 26ch; color: var(--soft); }
+.jr-thumb { display: none; }
+
+.jr-preview { grid-column: 9 / span 4; position: sticky; top: 96px; display: grid; gap: 28px; }
+.jr-frame { position: relative; aspect-ratio: 4 / 5.2; overflow: hidden; border-radius: var(--arch); background: var(--tint); box-shadow: 0 50px 100px -50px rgb(0 0 0 / .7); }
+.jr-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .24s linear, transform .9s var(--ease); }
+.jr-frame img.is-on { opacity: 1; transform: none; }
+.jr-quote p { font-family: var(--f-display); font-size: clamp(1.375rem, 1rem + 1vw, 1.75rem); line-height: 1.2; letter-spacing: -0.015em; }
+.jr-quote footer { margin-top: 12px; }
+
+@media (max-width: 900px) {
+  .jr-head { display: flex; flex-direction: column; align-items: stretch; }
+  .jr-body { display: flex; flex-direction: column-reverse; gap: 56px; margin-top: 48px; }
+  .jr-preview { position: static; }
+  .jr-frame { display: none; }
+  .jr-list button { opacity: 1; padding: 14px 84px 14px 0; flex-direction: column; align-items: flex-start; gap: 4px; min-height: 76px; }
+  .jr-list li.is-on button { transform: none; }
+  .jr-where { text-align: left; }
+  .jr-thumb { display: block; position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 64px; height: 64px; border-radius: 50%; object-fit: cover; pointer-events: none; }
+}

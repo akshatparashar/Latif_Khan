@@ -1,0 +1,33 @@
+.roots-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 40px; }
+.roots-head .head { grid-column: 1 / -1; }
+.roots-intro { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 20px; }
+.roots-intro .lead { grid-column: 1 / span 6; max-width: none; }
+.roots-intro .body { grid-column: 8 / span 5; color: var(--soft); }
+
+/* three windows, the generations stepping up in height */
+.roots-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); margin-top: clamp(72px, 9vw, 140px); align-items: end; }
+.roots-tiles li { display: flex; flex-direction: column; }
+.roots-tiles li:nth-child(1) .pic { height: clamp(300px, 34vw, 520px); }
+.roots-tiles li:nth-child(2) .pic { height: clamp(360px, 42vw, 640px); }
+.roots-tiles li:nth-child(3) .pic { height: clamp(420px, 50vw, 760px); }
+.roots-tiles .pic { margin-bottom: 22px; box-shadow: 0 40px 80px -40px rgb(40 20 10 / .5); }
+.roots-tiles .pic img { transition: transform 1.4s var(--ease); }
+.roots-tiles li:hover .pic img { transform: scale(1.05); }
+.roots-tiles h3 { font-family: var(--f-display); font-weight: 400; font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.75rem); letter-spacing: -0.03em; line-height: 1.05; }
+.roots-tiles p { color: var(--soft); }
+.roots-craft { margin-top: 2px; color: var(--accent) !important; }
+
+.roots-quote { margin: clamp(96px, 12vw, 180px) auto 0; max-width: 24ch; text-align: center; }
+.roots-quote p { font-family: var(--f-display); font-size: clamp(1.75rem, 1rem + 2.4vw, 3.25rem); line-height: 1.12; letter-spacing: -0.025em; }
+.roots-quote p::before { content: '“'; display: block; font-size: 2.2em; line-height: .6; color: var(--accent); }
+
+@media (max-width: 900px) {
+  .roots-head { display: flex; flex-direction: column; }
+  .roots-intro { display: flex; flex-direction: column; }
+  .roots-tiles { grid-template-columns: 1fr 1fr; row-gap: 40px; column-gap: 14px; }
+  .roots-tiles li:nth-child(1) .pic { height: 56vw; }
+  .roots-tiles li:nth-child(2) .pic { height: 70vw; }
+  .roots-tiles li:nth-child(3) { grid-column: 1 / -1; }
+  .roots-tiles li:nth-child(3) .pic { height: 96vw; }
+  .roots-tiles h3 { font-size: 1.5rem; }
+}

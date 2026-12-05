@@ -1,0 +1,45 @@
+.story-title { font-family: var(--f-display); font-weight: 400; font-size: var(--s-lead); letter-spacing: -0.01em; margin-bottom: clamp(40px, 6vw, 88px); color: var(--accent); }
+
+.story-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: center; }
+.stair {
+  grid-column: 1 / span 7; display: flex; flex-direction: column;
+  font-family: var(--f-display); font-size: clamp(2.25rem, 1rem + 3.6vw, 4rem);
+  line-height: 1.04; letter-spacing: -0.035em;
+}
+.stair-line { display: block; padding-left: calc(var(--i) * 4vw); white-space: nowrap; }
+.stair-line:nth-child(even) { color: var(--accent); }
+
+.story-photos { grid-column: 8 / span 5; position: relative; height: min(78vh, 760px); }
+.story-big { position: absolute; right: 0; top: 0; width: 72%; height: 100%; }
+.story-big .pic { width: 100%; height: 100%; }
+.story-small { position: absolute; left: 0; bottom: 6%; width: 40%; z-index: 2; rotate: -5deg; }
+.story-small .pic { aspect-ratio: 4 / 5; box-shadow: 0 30px 70px -24px rgb(0 0 0 / .65); }
+.story-cap { position: absolute; left: 2%; top: 8%; max-width: 14ch; }
+
+.story-body {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 28px;
+  margin-top: clamp(80px, 10vw, 160px);
+}
+.story-body .lead { grid-column: 1 / span 6; max-width: none; }
+.story-body .body { grid-column: 8 / span 5; align-self: end; color: var(--soft); }
+
+.story-stats {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap);
+  margin-top: clamp(72px, 9vw, 140px);
+}
+.story-stats div { display: flex; flex-direction: column-reverse; gap: 8px; padding-top: 20px; }
+.story-stats dd { font-family: var(--f-display); font-size: var(--s-head); line-height: 0.9; letter-spacing: -0.04em; }
+.story-stats dt { max-width: 18ch; color: var(--soft); }
+
+@media (max-width: 900px) {
+  .story-top { display: block; }
+  .stair { font-size: clamp(2rem, 9vw, 3rem); }
+  .stair-line { padding-left: calc(var(--i) * 5vw); white-space: normal; }
+  .story-photos { height: 118vw; margin-top: 56px; }
+  .story-big { width: 74%; }
+  .story-small { width: 44%; bottom: -4%; }
+  .story-cap { top: 4%; }
+  .story-body { display: flex; flex-direction: column; margin-top: 72px; }
+  .story-stats { grid-template-columns: 1fr 1fr; row-gap: 36px; margin-top: 64px; }
+  .story-stats div:first-child { grid-column: 1 / -1; }
+}

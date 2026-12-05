@@ -1,0 +1,8 @@
+{
+  "framework": "vite",
+  "rewrites": [{ "source": "/((?!api/|assets/|media/).*)", "destination": "/index.html" }],
+  "headers": [
+    { "source": "/media/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000, immutable" }] },
+    { "source": "/admin", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+  ]
+}

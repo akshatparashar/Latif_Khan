@@ -1,0 +1,11 @@
+.pl { position: fixed; inset: 0; z-index: 200; background: var(--night); color: var(--night-ink); overflow: hidden; }
+.pl.is-struck { background: transparent; pointer-events: none; }
+.pl-canvas { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; }
+.pl-meta {
+  position: absolute; left: var(--m); right: var(--m); top: max(20px, env(safe-area-inset-top));
+  display: flex; justify-content: space-between; align-items: baseline; color: #16110e;
+  transition: opacity .3s;
+}
+.pl.is-struck .pl-meta { opacity: 0; }
+.pl-name { font-family: var(--f-display); font-size: var(--s-lead); letter-spacing: -0.02em; }
+.pl-pct { font-size: var(--s-small); font-variant-numeric: tabular-nums; }

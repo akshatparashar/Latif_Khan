@@ -1,0 +1,35 @@
+.logo { display: inline-flex; align-items: center; gap: 10px; }
+.logo-word { font-family: var(--f-display); font-size: 1.375rem; letter-spacing: -0.02em; line-height: 1; }
+
+.nav {
+  position: fixed; z-index: 120; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: max(18px, env(safe-area-inset-top)) var(--m) 18px;
+  color: var(--ink);
+  opacity: 0; transform: translateY(-16px); transition: opacity .6s var(--ease), transform .6s var(--ease);
+}
+.nav.is-blend { color: #fff; mix-blend-mode: difference; }
+.nav.is-on { opacity: 1; transform: none; }
+.nav.is-on.is-tucked { transform: translateY(-110%); }
+.nav-links { display: flex; gap: clamp(18px, 2.4vw, 36px); font-size: var(--s-small); font-weight: 500; }
+.nav-links a { position: relative; padding: 6px 0; }
+.nav-links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .4s var(--ease); }
+.nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+.nav-menu { display: none; font-weight: 500; font-size: var(--s-body); min-height: 44px; min-width: 44px; }
+
+.menu {
+  position: fixed; inset: 0; z-index: 110; display: flex; flex-direction: column; justify-content: space-between;
+  padding: 96px var(--m) max(32px, env(safe-area-inset-bottom));
+  clip-path: inset(0 0 100% 0); transition: clip-path .7s var(--ease-io); visibility: hidden;
+}
+.menu.is-open { clip-path: inset(0 0 0 0); visibility: visible; }
+.menu nav { display: flex; flex-direction: column; }
+.menu nav a { font-family: var(--f-display); font-size: clamp(2.75rem, 13vw, 5rem); line-height: 1.02; letter-spacing: -0.035em; padding: 2px 0; }
+.menu-foot { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; font-size: var(--s-lead); }
+
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .nav-menu { display: inline-flex; align-items: center; justify-content: flex-end; }
+}
+.nav.is-open { mix-blend-mode: normal; color: var(--safa-ink); }
+.menu { border-radius: 0 0 var(--r) var(--r); background: var(--safa); color: var(--safa-ink); }

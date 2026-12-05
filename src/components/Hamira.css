@@ -1,0 +1,63 @@
+.ham-stage { position: relative; height: 100svh; overflow: hidden; }
+.ham-frame { position: absolute; inset: 0; z-index: 2; overflow: hidden; will-change: clip-path; }
+.ham-frame::after { content: ""; position: absolute; inset: 45% 0 0 0; background: linear-gradient(to bottom, rgb(16 12 10 / 0), rgb(16 12 10 / .7)); }
+.ham-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+
+/* two smaller pictures waiting either side of the window */
+.ham-drift { position: absolute; z-index: 1; will-change: transform; }
+.ham-drift .pic { box-shadow: 0 40px 80px -40px rgb(40 20 10 / .55); }
+.ham-drift-1 { left: 9%; top: 22%; width: clamp(180px, 17vw, 280px); }
+.ham-drift-1 .pic { aspect-ratio: 4 / 3; }
+.ham-drift-2 { right: 10%; top: 40%; width: clamp(140px, 12vw, 200px); }
+.ham-drift-2 .pic { aspect-ratio: 3 / 4.2; }
+
+.ham-name {
+  position: absolute; z-index: 3; left: calc(var(--m) + 2.5vw); right: calc(var(--m) + 2.5vw); bottom: calc(var(--m) + 3vh);
+  display: flex; justify-content: space-between; align-items: baseline; gap: 24px; color: #fff;
+}
+.ham-name h2 { display: flex; font-family: var(--f-display); font-weight: 400; font-size: var(--s-mega); line-height: .9; letter-spacing: -0.05em; }
+.ham-letter-wrap { display: inline-block; overflow: hidden; padding-bottom: .06em; }
+.ham-letter { display: inline-block; }
+
+/* the text and the day */
+.ham-intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 24px; align-items: end; }
+.ham-intro .lead { grid-column: 1 / span 7; max-width: none; }
+.ham-intro .body { grid-column: 9 / span 4; }
+
+.ham-day { margin-top: clamp(96px, 11vw, 170px); }
+.ham-day-title { font-family: var(--f-display); font-weight: 400; font-size: var(--s-head); line-height: .92; letter-spacing: -0.035em; text-align: center; }
+.ham-sky { position: relative; height: clamp(120px, 15vw, 220px); margin: 24px 3% -20px; }
+.ham-arc { width: 100%; height: 100%; overflow: visible; }
+.ham-arc path { stroke: color-mix(in srgb, var(--accent) 55%, transparent); stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.ham-sun {
+  position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+  background: var(--safa); box-shadow: 0 0 0 10px color-mix(in srgb, var(--safa) 25%, transparent), 0 0 60px 20px color-mix(in srgb, var(--safa) 45%, transparent);
+}
+
+.ham-steps { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); }
+.ham-step { display: grid; gap: 8px; align-content: start; }
+.ham-step:nth-child(odd) { margin-top: 56px; }
+.ham-step:nth-child(3) { margin-top: 0; }
+.ham-step-pic { aspect-ratio: 1; margin-bottom: 12px; box-shadow: 0 30px 70px -36px rgb(40 20 10 / .55); }
+.ham-step-pic.is-circle { border-radius: 50%; }
+.ham-step-pic.is-arch { aspect-ratio: 4 / 5; border-radius: var(--arch); }
+.ham-step-pic img { transition: transform 1.2s var(--ease); }
+.ham-step:hover .ham-step-pic img { transform: scale(1.07); }
+.ham-when { color: var(--accent); font-weight: 500; }
+.ham-step h4 { font-family: var(--f-display); font-weight: 400; font-size: clamp(1.5rem, 1.1rem + 1vw, 2.125rem); letter-spacing: -0.025em; line-height: 1.05; }
+.ham-note { margin-top: 48px; text-align: center; }
+
+@media (max-width: 900px) {
+  .ham-stage { height: 78svh; }
+  .ham-drift { display: none; }
+  .ham-name { flex-direction: column; gap: 8px; left: calc(var(--m) + 12px); right: calc(var(--m) + 12px); bottom: calc(var(--m) + 4px); }
+  .ham-name h2 { font-size: clamp(4rem, 22vw, 7rem); }
+  .ham-intro { display: flex; flex-direction: column; align-items: stretch; }
+  .ham-sky { margin: 16px 0 -8px; height: 90px; }
+  /* phones: swipe through the day */
+  .ham-steps { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin: 0 calc(var(--m) * -1); padding: 8px var(--m) 24px; scrollbar-width: none; }
+  .ham-steps::-webkit-scrollbar { display: none; }
+  .ham-step { flex: 0 0 64vw; scroll-snap-align: center; }
+  .ham-step:nth-child(odd) { margin-top: 32px; }
+  .ham-step:nth-child(3) { margin-top: 32px; }
+}

@@ -1,0 +1,44 @@
+/* the title holds the middle; the pictures hang around it at different depths */
+.stage-top { position: relative; min-height: 112vh; display: grid; place-items: center; }
+.stage-center { position: relative; z-index: 3; display: grid; justify-items: center; gap: 28px; text-align: center; }
+.stage-title { font-family: var(--f-display); font-weight: 400; font-size: clamp(5rem, 2rem + 11vw, 14rem); line-height: .84; letter-spacing: -0.05em; }
+.stage-lead { max-width: 30ch; }
+
+.float { position: absolute; z-index: 1; }
+.float .pic { box-shadow: 0 40px 90px -40px rgb(60 20 0 / .55); }
+.float-1 { left: 2%; top: 4%; width: clamp(170px, 17vw, 280px); }
+.float-1 .pic { aspect-ratio: 3 / 4.4; }
+.float-2 { right: 3%; top: 2%; width: clamp(240px, 28vw, 440px); }
+.float-2 .pic { aspect-ratio: 3 / 2; rotate: 3deg; }
+.float-3 { left: 12%; bottom: 2%; width: clamp(240px, 26vw, 420px); }
+.float-3 .pic { aspect-ratio: 4 / 3; rotate: -3deg; }
+.float-4 { right: 1%; bottom: 10%; width: clamp(220px, 24vw, 380px); }
+.float-4 .pic { aspect-ratio: 3 / 2; }
+.float-5 { right: 33%; bottom: -4%; width: clamp(110px, 10vw, 170px); }
+.float-5 .pic { aspect-ratio: 3 / 4.4; }
+
+.stage-film { margin-top: clamp(80px, 10vw, 160px); }
+.stage-film .pic { aspect-ratio: 16 / 9; border-radius: calc(var(--r) * 1.6); box-shadow: 0 50px 120px -50px rgb(60 20 0 / .6); }
+.stage-film video { background: var(--night); }
+.stage-film figcaption { margin-top: 14px; text-align: center; }
+
+.moments { margin: clamp(80px, 10vw, 160px) calc(var(--m) * -1) 0; overflow: hidden; }
+.moments-track { display: flex; gap: 16px; width: max-content; padding-left: var(--m); }
+.moments-track li { width: clamp(240px, 26vw, 400px); }
+.moments-track li:nth-child(odd) { margin-top: 40px; }
+.moments-track .pic { aspect-ratio: 3 / 2; }
+.moments-track p { margin-top: 10px; }
+
+
+@media (max-width: 900px) {
+  .stage-top { min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; place-items: stretch; }
+  .stage-center { grid-column: 1 / -1; margin-bottom: 28px; gap: 18px; }
+  .stage-title { font-size: clamp(4.5rem, 24vw, 8rem); }
+  .float { position: relative; inset: auto; width: auto; }
+  .float-2, .float-4 { margin-top: 40px; }
+  .float-5 { display: none; }
+  .float .pic { rotate: 0deg; aspect-ratio: 3 / 4; }
+  .float-1 .pic { aspect-ratio: 3 / 4.4; }
+  .moments-track { overflow-x: auto; }
+  .moments-track li:nth-child(odd) { margin-top: 24px; }
+    }

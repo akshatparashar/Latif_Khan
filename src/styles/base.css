@@ -1,0 +1,119 @@
+/* ─────────────────────────────────────────────────────────────
+   Latif Khan
+   One continuous evening. The page never cuts from colour to colour:
+   the ground slowly turns as you move through his story, from the
+   night stage to the wine of his scarf, the sand of Hamira, safa saffron.
+   Pictures sit in jharokha arches and soft frames, never tinted.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  /* fixed brand colours (also used by the manager panel) */
+  --night: #0e0a08;        --night-ink: #f3ede4;
+  --safa: #f2a900;         --safa-ink: #16110e;
+  --wine: #3a0d16;
+  --sand: #ece3d4;
+
+  /* the live theme: tweened by the page as chapters arrive */
+  --bg: #0e0a08;
+  --ink: #f3ede4;
+  --accent: #f2a900;
+  --glow: #f2a900;
+
+  --soft: color-mix(in srgb, var(--ink) 68%, transparent);
+  --tint: color-mix(in srgb, var(--ink) 7%, transparent);
+  --tint-2: color-mix(in srgb, var(--ink) 12%, transparent);
+
+  --f-display: 'Zodiak', 'Iowan Old Style', Georgia, serif;
+  --f-text: 'General Sans', 'Helvetica Neue', Arial, sans-serif;
+  --f-deva: 'Tiro Devanagari Hindi', serif;
+
+  --s-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --s-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --s-lead: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+  --s-head: clamp(2.75rem, 1.4rem + 6vw, 8rem);
+  --s-mega: clamp(4.5rem, 1rem + 14vw, 16rem);
+
+  --m: clamp(18px, 3.4vw, 52px);
+  --gap: clamp(16px, 2vw, 28px);
+  --r: clamp(18px, 1.8vw, 28px);                 /* the one soft corner */
+  --arch: 999px 999px var(--r) var(--r);         /* a jharokha window */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; background: var(--bg); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-stopped { overflow: clip; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--f-text); font-size: var(--s-body); line-height: 1.55; font-weight: 400;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip;
+}
+body.is-locked { overflow: hidden; }
+img, video, svg, canvas { display: block; max-width: 100%; }
+img, video { height: auto; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+h1, h2, h3, h4, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+::selection { background: var(--safa); color: var(--safa-ink); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: fixed; left: 16px; top: -80px; z-index: 300; padding: 12px 18px; border-radius: 999px; background: var(--safa); color: var(--safa-ink); font-weight: 600; transition: top .3s; }
+.skip:focus { top: 16px; }
+
+/* ───── the air of the page: warm light that drifts with you, and film grain ───── */
+.ambience { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.ambience i {
+  position: absolute; width: 70vmax; height: 70vmax; left: -35vmax; top: -35vmax; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--glow) 26%, transparent), transparent);
+  will-change: transform;
+}
+.ambience i + i { width: 90vmax; height: 90vmax; left: -45vmax; top: -45vmax; background: radial-gradient(closest-side, color-mix(in srgb, var(--glow) 12%, transparent), transparent); }
+.grain { position: fixed; inset: -50%; z-index: 150; pointer-events: none; opacity: .06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1s steps(4) infinite; }
+@keyframes grain { 25% { transform: translate(-4%, 3%); } 50% { transform: translate(3%, -2%); } 75% { transform: translate(-2%, -4%); } }
+main, .foot { position: relative; z-index: 1; }
+
+/* ───── chapters: no grounds of their own, the page colour flows through them ───── */
+.chapter { position: relative; padding: clamp(96px, 12vw, 190px) var(--m); }
+
+.head {
+  font-family: var(--f-display); font-weight: 400; font-size: var(--s-head);
+  line-height: 0.92; letter-spacing: -0.035em; text-wrap: balance;
+}
+.lead { font-size: var(--s-lead); line-height: 1.38; letter-spacing: -0.01em; max-width: 34ch; }
+.body { font-size: var(--s-body); max-width: 58ch; }
+.small { font-size: var(--s-small); line-height: 1.45; }
+.soft { color: var(--soft); }
+.deva { font-family: var(--f-deva); font-weight: 400; }
+.accent { color: var(--accent); }
+
+/* ───── pictures: soft corners or the arch, never tinted ───── */
+.pic { position: relative; overflow: hidden; border-radius: var(--r); isolation: isolate; }
+.pic.arch { border-radius: var(--arch); }
+.pic img, .pic video { width: 100%; height: 100%; object-fit: cover; }
+.pic img { background: var(--tint); }
+
+/* buttons: fully round, one fill */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 54px; padding: 0 28px;
+  border-radius: 999px; background: var(--accent); color: var(--bg); font-weight: 500; font-size: var(--s-body);
+  transition: transform .3s var(--ease), background-color .3s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(.98); }
+
+.link { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; transition: text-underline-offset .3s var(--ease), opacity .3s; }
+.link:hover { text-underline-offset: 9px; }
+
+/* entrance: visible without script; JS lifts it in */
+.js [data-rise] { opacity: 0; transform: translateY(32px); }
+.js [data-reveal] { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-rise], .js [data-reveal] { opacity: 1 !important; transform: none !important; }
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}

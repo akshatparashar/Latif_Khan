@@ -1,0 +1,39 @@
+.ev-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 28px; align-items: end; }
+.ev-head .head { grid-column: 1 / span 8; }
+.ev-head .lead { grid-column: 9 / span 4; }
+
+.ev-tabs { display: flex; gap: 8px; margin-top: clamp(56px, 7vw, 104px); flex-wrap: wrap; }
+.ev-tabs button {
+  min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--tint); font-weight: 500; display: inline-flex; align-items: center; gap: 10px;
+  transition: background .2s, color .2s;
+}
+.ev-tabs button span { font-variant-numeric: tabular-nums; opacity: .7; }
+.ev-tabs button:hover { background: var(--tint-2); }
+.ev-tabs button[aria-selected='true'] { background: var(--ink); color: var(--bg); }
+
+.ev-panel { margin-top: 24px; min-height: 280px; }
+.ev-empty { padding: 48px 0; font-size: var(--s-lead); max-width: 36ch; }
+.ev-list { display: grid; gap: 6px; }
+.ev-row {
+  display: grid; grid-template-columns: minmax(150px, 2fr) 7fr 3fr; gap: var(--gap); align-items: center;
+  padding: 26px 30px; border-radius: var(--r); background: var(--tint); transition: background .25s, transform .4s var(--ease);
+}
+.ev-row:hover { background: var(--tint-2); transform: translateX(6px); }
+.ev-date { display: flex; align-items: center; gap: 14px; }
+.ev-day { font-family: var(--f-display); font-size: clamp(2.75rem, 2rem + 2vw, 4rem); line-height: .9; letter-spacing: -0.04em; min-width: 1.3em; }
+.ev-what h3 { font-family: var(--f-display); font-weight: 400; font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem); letter-spacing: -0.025em; line-height: 1.1; }
+.ev-what p { margin-top: 6px; }
+.ev-note { opacity: .85; }
+.ev-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; text-align: right; }
+.ev-live { background: var(--safa); color: var(--safa-ink); padding: 4px 12px; border-radius: 999px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+.ev-live::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: blink 1.2s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.st-completed { opacity: .85; }
+
+@media (max-width: 900px) {
+  .ev-head { display: flex; flex-direction: column; align-items: stretch; }
+  .ev-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .ev-tabs button { padding: 0 10px; justify-content: center; }
+  .ev-row { grid-template-columns: 1fr; gap: 14px; padding: 22px 20px; }
+  .ev-meta { flex-direction: row; align-items: center; justify-content: flex-start; text-align: left; gap: 12px; }
+}

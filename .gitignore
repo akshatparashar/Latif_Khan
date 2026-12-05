@@ -1,0 +1,15 @@
+node_modules
+dist
+.vercel
+.data
+.env*
+.vite
+*.tsbuildinfo
+
+# local tooling
+.taste-skill
+.impeccable
+.claude
+
+# client's raw material (PDFs, CV, phone videos): kept locally, not published
+latif/
