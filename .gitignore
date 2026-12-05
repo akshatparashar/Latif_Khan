@@ -3,6 +3,7 @@ dist
 .vercel
 .data
 .env*
+!.env.example
 .vite
 *.tsbuildinfo
 

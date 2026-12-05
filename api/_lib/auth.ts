@@ -5,7 +5,9 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 const COOKIE = 'lmw_session';
 const WEEK = 7 * 24 * 3600;
-const secret = () => process.env.SESSION_SECRET || process.env.ADMIN_PASSWORD || '';
+// Temporary handover default. Set ADMIN_PASSWORD in Vercel to replace it.
+export const adminPassword = () => process.env.ADMIN_PASSWORD || 'test@123';
+const secret = () => process.env.SESSION_SECRET || adminPassword();
 const sign = (v: string) => crypto.createHmac('sha256', secret()).update(v).digest('base64url');
 const sha = (v: string) => crypto.createHash('sha256').update(v).digest();
 
@@ -15,8 +17,7 @@ function safeEqual(a: string, b: string) {
 }
 
 export function checkPassword(given: unknown): boolean {
-  const real = process.env.ADMIN_PASSWORD;
-  return Boolean(real) && crypto.timingSafeEqual(sha(String(given ?? '')), sha(real!));
+  return crypto.timingSafeEqual(sha(String(given ?? '')), sha(adminPassword()));
 }
 
 function readCookie(req: VercelRequest) {

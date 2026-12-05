@@ -1,4 +1,4 @@
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
 // Dev only: run the Vercel functions in /api through Vite, so `npm run dev`
@@ -34,7 +34,11 @@ function vercelApi(): Plugin {
   };
 }
 
-export default defineConfig({
-  plugins: [react(), vercelApi()],
-  server: { port: 3000 },
+export default defineConfig(({ mode }) => {
+  // Let the local /api functions read .env / .env.local (ADMIN_PASSWORD etc.), like Vercel does.
+  for (const [k, v] of Object.entries(loadEnv(mode, process.cwd(), ''))) process.env[k] ??= v;
+  return {
+    plugins: [react(), vercelApi()],
+    server: { port: 3000 },
+  };
 });

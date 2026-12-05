@@ -5,7 +5,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method === 'GET') return res.status(200).json({ admin: isAdmin(req) });
   if (req.method === 'POST') {
-    if (!process.env.ADMIN_PASSWORD) return res.status(500).json({ error: 'ADMIN_PASSWORD is not set on the server.' });
     if (!checkPassword(req.body?.password)) {
       await new Promise((r) => setTimeout(r, 800));
       return res.status(401).json({ error: 'That password is not right. Please try again.' });

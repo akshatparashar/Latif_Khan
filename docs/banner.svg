@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Latif Khan: dholak and voice of Hamira">
+  <style>
+    .bg { fill: #0e0a08; }
+    .glow { animation: breathe 4.8s ease-in-out infinite; transform-origin: 300px 210px; }
+    .ring { fill: none; stroke: #f2a900; stroke-width: 2; opacity: 0; transform-origin: 300px 210px; animation: wave 2.4s cubic-bezier(.16,1,.3,1) infinite; }
+    .r2 { animation-delay: .25s; stroke-width: 1.4; }
+    .r3 { animation-delay: .5s; stroke-width: .8; }
+    .drum { transform-origin: 300px 210px; animation: hit 2.4s cubic-bezier(.16,1,.3,1) infinite; }
+    .lace { stroke-dasharray: 220; stroke-dashoffset: 220; animation: draw 2.4s ease-out forwards; }
+    .title { font: 400 84px Georgia, 'Iowan Old Style', serif; fill: #f3ede4; letter-spacing: -1px; opacity: 0; animation: rise 1.2s .3s cubic-bezier(.16,1,.3,1) forwards; }
+    .sub { font: 500 22px 'Helvetica Neue', Arial, sans-serif; fill: #f2a900; letter-spacing: 6px; opacity: 0; animation: rise 1.2s .6s cubic-bezier(.16,1,.3,1) forwards; }
+    .meta { font: 400 18px 'Helvetica Neue', Arial, sans-serif; fill: #f3ede4; opacity: 0; animation: rise 1.2s .9s cubic-bezier(.16,1,.3,1) forwards; }
+    .bar { fill: #f2a900; transform-box: fill-box; transform-origin: bottom; animation: beat 1.2s ease-in-out infinite; }
+    .b2 { animation-delay: .15s; } .b3 { animation-delay: .3s; } .b4 { animation-delay: .45s; }
+    .b5 { animation-delay: .6s; } .b6 { animation-delay: .75s; } .b7 { animation-delay: .9s; }
+    @keyframes wave { 0% { opacity: 0; transform: scale(.55); } 8% { opacity: .9; } 100% { opacity: 0; transform: scale(2.6); } }
+    @keyframes hit { 0%, 100% { transform: scale(1); } 4% { transform: scale(.93); } 14% { transform: scale(1.03); } 24% { transform: scale(1); } }
+    @keyframes breathe { 0%, 100% { opacity: .55; transform: scale(1); } 50% { opacity: .9; transform: scale(1.12); } }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    @keyframes beat { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; } }
+  </style>
+  <defs>
+    <radialGradient id="g" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f2a900" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#f2a900" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" x2="1">
+      <stop offset="0" stop-color="#3a0d16" stop-opacity=".0"/>
+      <stop offset="1" stop-color="#3a0d16" stop-opacity=".55"/>
+    </linearGradient>
+  </defs>
+
+  <rect class="bg" width="1200" height="420"/>
+  <rect width="1200" height="420" fill="url(#fade)"/>
+  <circle class="glow" cx="300" cy="210" r="230" fill="url(#g)"/>
+
+  <circle class="ring" cx="300" cy="210" r="80"/>
+  <circle class="ring r2" cx="300" cy="210" r="80"/>
+  <circle class="ring r3" cx="300" cy="210" r="80"/>
+
+  <!-- his dholak, side-on; the rope lacing as one zigzag (same mark as the site) -->
+  <g class="drum" transform="translate(300 210) scale(3.4) translate(-32 -32)">
+    <g fill="none" stroke="#f2a900" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M12 19h40c3 4 3 22 0 26H12c-3-4-3-22 0-26z" fill="#16110e"/>
+      <path class="lace" d="M15 21l6 22 6-22 5 22 5-22 6 22 6-22"/>
+    </g>
+  </g>
+
+  <text class="title" x="560" y="200">Latif Khan</text>
+  <text class="sub" x="564" y="246">DHOLAK · KHARTAL · FOLK VOICE</text>
+  <text class="meta" x="564" y="290" opacity=".7">Hamira, Jaisalmer · Manganiyar tradition · 200+ concerts in 8 countries</text>
+
+  <g transform="translate(564 316)">
+    <rect class="bar"    x="0"  y="0" width="6" height="34" rx="3"/>
+    <rect class="bar b2" x="14" y="0" width="6" height="34" rx="3"/>
+    <rect class="bar b3" x="28" y="0" width="6" height="34" rx="3"/>
+    <rect class="bar b4" x="42" y="0" width="6" height="34" rx="3"/>
+    <rect class="bar b5" x="56" y="0" width="6" height="34" rx="3"/>
+    <rect class="bar b6" x="70" y="0" width="6" height="34" rx="3"/>
+    <rect class="bar b7" x="84" y="0" width="6" height="34" rx="3"/>
+  </g>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" width="1000" height="260" role="img" aria-label="One Vercel deployment: the site and /admin are static files, /api runs as functions backed by Upstash Redis">
+  <style>
+    .bg { fill: #0e0a08; }
+    .box { fill: #16110e; stroke: #3a2a20; stroke-width: 1.5; }
+    .hot { stroke: #f2a900; }
+    .h { font: 600 17px 'Helvetica Neue', Arial, sans-serif; fill: #f3ede4; }
+    .s { font: 400 13px 'Helvetica Neue', Arial, sans-serif; fill: #b9aea2; }
+    .k { font: 600 11px 'Helvetica Neue', Arial, sans-serif; fill: #f2a900; letter-spacing: 2px; }
+    .wire { fill: none; stroke: #5a4433; stroke-width: 1.5; stroke-dasharray: 4 6; animation: flow 1.2s linear infinite; }
+    .dot { fill: #f2a900; }
+    @keyframes flow { to { stroke-dashoffset: -20; } }
+    @media (prefers-reduced-motion: reduce) { .wire { animation: none; } .dot { display: none; } }
+  </style>
+  <rect class="bg" width="1000" height="260" rx="16"/>
+
+  <text class="k" x="400" y="34">ONE VERCEL DEPLOYMENT</text>
+  <rect x="300" y="46" width="420" height="190" rx="14" fill="none" stroke="#f2a900" stroke-opacity=".35" stroke-dasharray="6 6"/>
+
+  <!-- visitors -->
+  <rect class="box" x="30" y="70" width="210" height="58" rx="12"/>
+  <text class="h" x="50" y="96">Visitors</text><text class="s" x="50" y="116">latif-khan.vercel.app</text>
+  <rect class="box" x="30" y="150" width="210" height="58" rx="12"/>
+  <text class="h" x="50" y="176">Manager</text><text class="s" x="50" y="196">/admin · password sign-in</text>
+
+  <!-- static -->
+  <rect class="box hot" x="330" y="70" width="360" height="58" rx="12"/>
+  <text class="h" x="350" y="96">Static site  (Vite → dist/)</text><text class="s" x="350" y="116">React SPA · every route → index.html</text>
+  <!-- functions -->
+  <rect class="box hot" x="330" y="150" width="360" height="58" rx="12"/>
+  <text class="h" x="350" y="176">/api/events · /api/auth</text><text class="s" x="350" y="196">Vercel Functions (Node) · HttpOnly cookie</text>
+
+  <!-- redis -->
+  <rect class="box" x="760" y="150" width="210" height="58" rx="12"/>
+  <text class="h" x="780" y="176">Upstash Redis</text><text class="s" x="780" y="196">events list · Marketplace</text>
+
+  <path id="w1" class="wire" d="M240 99 H330"/>
+  <path id="w2" class="wire" d="M240 179 H330"/>
+  <path id="w3" class="wire" d="M690 179 H760"/>
+  <path id="w4" class="wire" d="M510 128 V150"/>
+
+  <circle class="dot" r="4"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#w1"/></animateMotion></circle>
+  <circle class="dot" r="4"><animateMotion dur="1.6s" begin=".5s" repeatCount="indefinite"><mpath href="#w2"/></animateMotion></circle>
+  <circle class="dot" r="4"><animateMotion dur="1.2s" begin=".9s" repeatCount="indefinite"><mpath href="#w3"/></animateMotion></circle>
+  <circle class="dot" r="3"><animateMotion dur="1s" begin=".3s" repeatCount="indefinite"><mpath href="#w4"/></animateMotion></circle>
+</svg>
